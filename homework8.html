@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework 8: Convergence Modes & Bayesian Inference</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> / <span>Homework 8: Convergence Modes & Bayesian Inference</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <p class="eyebrow">Homework 8 · Probability Theory & Statistical Inference</p>
+            <h1>Modes of Convergence and Bayesian Inference</h1>
+            <p class="lead">Exploring different modes of convergence in probability theory (in probability, almost sure, L², in distribution) and their roles in fundamental theorems (LLN, CLT). Understanding Bayesian inference through Bayes' Theorem, prior/likelihood/posterior relationships, and practical applications.</p>
+        </div>
+
+        <section>
+            <h2 id="overview">Overview</h2>
+            <p>This homework is divided into two main parts:</p>
+            <ul>
+                <li><strong>Part 1:</strong> Modes of convergence in probability theory and their role in Law of Large Numbers (LLN) and Central Limit Theorem (CLT)</li>
+                <li><strong>Part 2:</strong> Conditional probability, Bayes' Theorem, and Bayesian statistical inference</li>
+            </ul>
+        </section>
+
+        <!-- PART 1: MODES OF CONVERGENCE -->
+
+        <section>
+            <h2 id="convergence-modes">Part 1: Modes of Convergence</h2>
+
+            <h3>Theoretical Background</h3>
+            <p>In probability theory, there are several ways a sequence of random variables can "converge." Each mode has different mathematical properties and practical implications for statistical inference.</p>
+
+            <h4>1. Convergence in Probability</h4>
+            <p><strong>Definition:</strong> A sequence {Xₙ} converges in probability to X if:</p>
+            <p><code>P(|Xₙ - X| > ε) → 0 as n → ∞, for all ε > 0</code></p>
+
+            <p><strong>Intuition:</strong> The probability of large deviations vanishes as n increases.</p>
+
+            <p><strong>Role in LLN:</strong> The <strong>Weak Law of Large Numbers</strong> states that the sample mean X̄ₙ converges in probability to the population mean μ:</p>
+            <p><code>X̄ₙ →ᵖ μ</code></p>
+
+            <p><strong>Practical significance:</strong> Sample averages become reliable estimates of population means with enough data.</p>
+
+            <h4>2. Almost Sure Convergence (a.s.)</h4>
+            <p><strong>Definition:</strong> A sequence {Xₙ} converges almost surely to X if:</p>
+            <p><code>P({ω : lim Xₙ(ω) = X}) = 1</code></p>
+
+            <p><strong>Intuition:</strong> With probability 1, individual trajectories converge to the limit.</p>
+
+            <p><strong>Role in LLN:</strong> The <strong>Strong Law of Large Numbers</strong> states:</p>
+            <p><code>X̄ₙ →ᵃ·ˢ· μ</code></p>
+
+            <p><strong>Relationship:</strong> Almost sure convergence ⇒ Convergence in probability (but not vice versa)</p>
+
+            <h4>3. Mean-Square Convergence (L² or Quadratic Mean)</h4>
+            <p><strong>Definition:</strong> A sequence {Xₙ} converges in mean-square to X if:</p>
+            <p><code>E[(Xₙ - X)²] → 0 as n → ∞</code></p>
+
+            <p><strong>Intuition:</strong> The expected squared distance vanishes.</p>
+
+            <p><strong>Application:</strong> For the sample mean with finite variance σ²:</p>
+            <p><code>E[(X̄ₙ - μ)²] = Var(X̄ₙ) = σ²/n → 0</code></p>
+
+            <p><strong>Relationship:</strong> L² convergence ⇒ Convergence in probability</p>
+
+            <p><strong>Practical use:</strong> Provides explicit rate of convergence (variance decreases as 1/n)</p>
+
+            <h4>4. Convergence in Distribution</h4>
+            <p><strong>Definition:</strong> A sequence {Xₙ} converges in distribution to X if:</p>
+            <p><code>Fₙ(x) → F(x) for all continuity points x</code></p>
+
+            <p><strong>Intuition:</strong> CDFs converge, but individual realizations may not.</p>
+
+            <p><strong>Role in CLT:</strong> The <strong>Central Limit Theorem</strong> states that standardized sample means converge in distribution to N(0,1):</p>
+            <p><code>√n(X̄ₙ - μ)/σ →ᵈ N(0,1)</code></p>
+
+            <p><strong>Practical significance:</strong> Enables hypothesis testing and confidence intervals using normal distribution, even when underlying data is non-normal.</p>
+
+            <h4>Hierarchy of Convergence Modes</h4>
+            <div style="text-align: center; margin: 1.5rem 0;">
+                <code>Almost sure ⇒ In probability ⇒ In distribution</code><br>
+                <code>L² convergence ⇒ In probability</code>
+            </div>
+
+            <h3>Why √n Appears in Convergence Theorems</h3>
+
+            <h4>Variance and Independence</h4>
+            <p>For independent random variables X₁, X₂, ..., Xₙ with variance σ²:</p>
+            <p><code>Var(X₁ + X₂ + ... + Xₙ) = σ² + σ² + ... + σ² = nσ²</code></p>
+            <p>(Additivity of variance under independence)</p>
+
+            <p>For the sample mean X̄ₙ = (X₁ + ... + Xₙ)/n:</p>
+            <p><code>Var(X̄ₙ) = Var(X₁ + ... + Xₙ)/n² = nσ²/n² = σ²/n</code></p>
+
+            <p>Standard deviation:</p>
+            <p><code>SD(X̄ₙ) = σ/√n</code></p>
+
+            <h4>Scaling in CLT</h4>
+            <p>To get a non-degenerate limit distribution, we need to scale by √n:</p>
+            <ul>
+                <li>X̄ₙ - μ → 0 (degenerates to a point)</li>
+                <li>n(X̄ₙ - μ) → ∞ (explodes)</li>
+                <li>√n(X̄ₙ - μ) → N(0, σ²) (just right!)</li>
+            </ul>
+
+            <p><strong>Intuition:</strong> √n exactly compensates for the 1/√n rate at which the standard deviation decreases.</p>
+
+            <h4>Implications for Statistical Inference</h4>
+            <ul>
+                <li><strong>Sample size planning:</strong> To halve margin of error, need 4× more data</li>
+                <li><strong>Confidence intervals:</strong> Width decreases as 1/√n</li>
+                <li><strong>Precision vs. cost:</strong> Diminishing returns as n increases</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="conv-prob">1.1 Convergence in Probability</h2>
+            <p>Simulate the Weak Law of Large Numbers: P(|X̄ₙ - μ| > ε) → 0 as n → ∞</p>
+
+            <div class="split">
+                <div>
+                    <h3>What to Expect</h3>
+                    <p>As sample size n increases, the probability that the sample mean deviates from the population mean by more than ε should decrease toward zero.</p>
+
+                    <p><strong>Example:</strong> If μ = 5, σ = 2, ε = 0.5:</p>
+                    <ul>
+                        <li>For small n (e.g., 10): P(|X̄ₙ - 5| > 0.5) might be 30-40%</li>
+                        <li>For large n (e.g., 1000): P(|X̄ₙ - 5| > 0.5) should be near 0%</li>
+                    </ul>
+
+                    <p><strong>Chebyshev's inequality</strong> provides a bound:</p>
+                    <p><code>P(|X̄ₙ - μ| > ε) ≤ σ²/(nε²)</code></p>
+                    <p>This shows the probability decreases as O(1/n).</p>
+                </div>
+
+                <div class="panel sticky">
+                    <h3>Simulation Controls</h3>
+                    <label>Sample sizes (n, comma-separated)
+                        <input id="conv-prob-n" type="text" value="10,25,50,100,250,500,1000">
+                    </label>
+                    <label>Number of trials (m)
+                        <input id="conv-prob-m" type="number" value="10000" min="1000" max="50000" step="1000">
+                    </label>
+                    <label>Threshold (ε)
+                        <input id="conv-prob-epsilon" type="number" value="0.5" min="0.1" max="2" step="0.1">
+                    </label>
+                    <button id="conv-prob-run-btn" type="button">Run Simulation</button>
+                    <p id="conv-prob-msg" class="msg" role="status"></p>
+                </div>
+            </div>
+
+            <div id="conv-prob-results" style="display: none; margin-top: 2rem;">
+                <h3>Results: Convergence in Probability</h3>
+                <canvas id="conv-prob-chart" width="800" height="400"></canvas>
+                <p class="chart-note">P(|X̄ₙ - μ| > ε) vs. sample size n. Should approach zero as n increases.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="conv-as">1.2 Almost Sure Convergence</h2>
+            <p>Visualize the Strong Law of Large Numbers: X̄ₙ → μ almost surely (individual trajectories converge)</p>
+
+            <div class="split">
+                <div>
+                    <h3>What to Expect</h3>
+                    <p>Each trajectory represents one "realization" of the random process (like following one specific person's repeated experiments).</p>
+
+                    <p><strong>Strong LLN:</strong> With probability 1, each trajectory's cumulative mean eventually stays close to μ forever.</p>
+
+                    <p><strong>Difference from convergence in probability:</strong></p>
+                    <ul>
+                        <li><strong>In probability:</strong> Fraction of trajectories far from μ → 0</li>
+                        <li><strong>Almost sure:</strong> Individual trajectories themselves converge</li>
+                    </ul>
+
+                    <p><strong>Visualization:</strong> Each line shows one trajectory's cumulative mean X̄ₙ. All should eventually oscillate around the true mean μ = 5.</p>
+                </div>
+
+                <div class="panel sticky">
+                    <h3>Simulation Controls</h3>
+                    <label>Maximum n
+                        <input id="conv-as-n" type="number" value="1000" min="100" max="5000" step="100">
+                    </label>
+                    <label>Number of trajectories
+                        <input id="conv-as-traj" type="number" value="50" min="10" max="100" step="10">
+                    </label>
+                    <button id="conv-as-run-btn" type="button">Run Simulation</button>
+                    <p id="conv-as-msg" class="msg" role="status"></p>
+                </div>
+            </div>
+
+            <div id="conv-as-results" style="display: none; margin-top: 2rem;">
+                <h3>Results: Almost Sure Convergence</h3>
+                <canvas id="conv-as-chart" width="800" height="450"></canvas>
+                <p class="chart-note">Individual trajectories of cumulative means. Each line represents one realization. All converge to μ = 5 (red dashed line).</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="conv-l2">1.3 Mean-Square (L²) Convergence</h2>
+            <p>Demonstrate L² convergence: E[(X̄ₙ - μ)²] = σ²/n → 0</p>
+
+            <div class="split">
+                <div>
+                    <h3>What to Expect</h3>
+                    <p>The mean squared error (MSE) quantifies the expected squared distance between the estimator and the true parameter.</p>
+
+                    <p><strong>For the sample mean:</strong></p>
+                    <p><code>E[(X̄ₙ - μ)²] = Var(X̄ₙ) = σ²/n</code></p>
+                    <p>(assuming unbiased estimator)</p>
+
+                    <p><strong>Practical interpretation:</strong></p>
+                    <ul>
+                        <li>MSE decreases linearly with sample size (1/n)</li>
+                        <li>Provides explicit convergence rate</li>
+                        <li>Used in efficiency comparisons between estimators</li>
+                    </ul>
+
+                    <p><strong>Example:</strong> If σ = 2:</p>
+                    <ul>
+                        <li>n = 100: MSE = 4/100 = 0.04</li>
+                        <li>n = 400: MSE = 4/400 = 0.01 (4× data → 4× reduction)</li>
+                    </ul>
+                </div>
+
+                <div class="panel sticky">
+                    <h3>Simulation Controls</h3>
+                    <label>Sample sizes (n, comma-separated)
+                        <input id="conv-l2-n" type="text" value="10,25,50,100,250,500,1000">
+                    </label>
+                    <label>Number of trials (m)
+                        <input id="conv-l2-m" type="number" value="10000" min="1000" max="50000" step="1000">
+                    </label>
+                    <button id="conv-l2-run-btn" type="button">Run Simulation</button>
+                    <p id="conv-l2-msg" class="msg" role="status"></p>
+                </div>
+            </div>
+
+            <div id="conv-l2-results" style="display: none; margin-top: 2rem;">
+                <h3>Results: L² Convergence</h3>
+                <div id="conv-l2-table"></div>
+                <p class="chart-note">Observed MSE should closely match theoretical σ²/n, confirming L² convergence.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="conv-dist">1.4 Convergence in Distribution (CLT)</h2>
+            <p>Demonstrate the Central Limit Theorem: √n(X̄ₙ - μ)/σ → N(0,1) in distribution</p>
+
+            <div class="split">
+                <div>
+                    <h3>What to Expect</h3>
+                    <p>The Central Limit Theorem (CLT) is one of the most important results in statistics.</p>
+
+                    <p><strong>Statement:</strong> For independent identically distributed random variables with mean μ and variance σ²:</p>
+                    <p><code>Zₙ = √n(X̄ₙ - μ)/σ →ᵈ N(0,1)</code></p>
+
+                    <p><strong>Remarkably:</strong> This holds regardless of the original distribution (as long as variance is finite)!</p>
+
+                    <p><strong>Implications:</strong></p>
+                    <ul>
+                        <li><strong>Hypothesis testing:</strong> Can use z-tests even for non-normal data (with large n)</li>
+                        <li><strong>Confidence intervals:</strong> X̄ ± z*σ/√n</li>
+                        <li><strong>Universality:</strong> Normal distribution emerges naturally from aggregation</li>
+                    </ul>
+
+                    <p><strong>Practical rule:</strong> CLT approximation is good for n ≥ 30 (rule of thumb)</p>
+                </div>
+
+                <div class="panel sticky">
+                    <h3>Simulation Controls</h3>
+                    <label>Sample size (n)
+                        <input id="conv-dist-n" type="number" value="100" min="10" max="1000" step="10">
+                    </label>
+                    <label>Number of samples (m)
+                        <input id="conv-dist-m" type="number" value="10000" min="1000" max="50000" step="1000">
+                    </label>
+                    <button id="conv-dist-run-btn" type="button">Run Simulation</button>
+                    <p id="conv-dist-msg" class="msg" role="status"></p>
+                </div>
+            </div>
+
+            <div id="conv-dist-results" style="display: none; margin-top: 2rem;">
+                <h3>Results: Convergence in Distribution (CLT)</h3>
+                <canvas id="conv-dist-chart" width="800" height="450"></canvas>
+                <p class="chart-note">Histogram of standardized sample means should match N(0,1) distribution (red curve).</p>
+            </div>
+        </section>
+
+        <!-- PART 2: BAYESIAN INFERENCE -->
+
+        <section>
+            <h2 id="bayes">Part 2: Bayesian Inference</h2>
+
+            <h3>Theoretical Background</h3>
+
+            <h4>Conditional Probability</h4>
+            <p><strong>Definition:</strong> The probability of event A given event B has occurred:</p>
+            <p><code>P(A|B) = P(A ∩ B) / P(B)</code> (if P(B) > 0)</p>
+
+            <p><strong>Intuition:</strong> Update probability of A based on knowledge that B occurred.</p>
+
+            <p><strong>Chain rule:</strong> <code>P(A ∩ B) = P(A|B) × P(B) = P(B|A) × P(A)</code></p>
+
+            <h4>Bayes' Theorem</h4>
+            <p><strong>Fundamental formula:</strong></p>
+            <div style="text-align: center; font-size: 1.1em; margin: 1.5rem 0; padding: 1rem; background: #f0f9ff; border-left: 4px solid #3b82f6;">
+                <code>P(H|E) = [P(E|H) × P(H)] / P(E)</code>
+            </div>
+
+            <p>Where:</p>
+            <ul>
+                <li><strong>P(H):</strong> <span style="color: #3b82f6;">Prior probability</span> - belief about hypothesis H before observing evidence</li>
+                <li><strong>P(E|H):</strong> <span style="color: #10b981;">Likelihood</span> - probability of observing evidence E if H is true</li>
+                <li><strong>P(E):</strong> <span style="color: #f59e0b;">Evidence</span> - total probability of observing E (marginal probability)</li>
+                <li><strong>P(H|E):</strong> <span style="color: #ef4444;">Posterior probability</span> - updated belief about H after observing E</li>
+            </ul>
+
+            <h4>Law of Total Probability (for computing P(E))</h4>
+            <p><code>P(E) = P(E|H)P(H) + P(E|¬H)P(¬H)</code></p>
+
+            <h4>Three Components of Bayesian Inference</h4>
+
+            <h5>1. Prior Probability P(H)</h5>
+            <ul>
+                <li><strong>Role:</strong> Encodes initial knowledge/beliefs before seeing data</li>
+                <li><strong>Types:</strong>
+                    <ul>
+                        <li><strong>Informative:</strong> Based on domain knowledge, previous studies</li>
+                        <li><strong>Non-informative/Uniform:</strong> Expresses ignorance (all values equally likely)</li>
+                        <li><strong>Conjugate:</strong> Mathematically convenient (prior and posterior in same family)</li>
+                    </ul>
+                </li>
+                <li><strong>Controversy:</strong> Subjectivity of prior choice is debated</li>
+                <li><strong>Sensitivity analysis:</strong> Test how conclusions change with different priors</li>
+            </ul>
+
+            <h5>2. Likelihood P(E|H)</h5>
+            <ul>
+                <li><strong>Role:</strong> Quantifies how well the hypothesis explains the observed data</li>
+                <li><strong>Interpretation:</strong> Probability of data given parameters (not probability of parameters!)</li>
+                <li><strong>Connection to frequentist statistics:</strong> Maximum likelihood estimation (MLE)</li>
+                <li><strong>Example:</strong> If H = "coin is fair", likelihood is Binomial(n, 0.5)</li>
+            </ul>
+
+            <h5>3. Posterior Probability P(H|E)</h5>
+            <ul>
+                <li><strong>Role:</strong> Final belief after updating with evidence</li>
+                <li><strong>Interpretation:</strong> Combines prior knowledge and observed data</li>
+                <li><strong>Use:</strong> Basis for decision-making, predictions, inference</li>
+                <li><strong>Sequential updating:</strong> Today's posterior becomes tomorrow's prior</li>
+            </ul>
+
+            <h4>Why Bayesian Inference?</h4>
+
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li><strong>Coherent framework:</strong> Treats parameters as random variables with distributions</li>
+                <li><strong>Incorporates prior knowledge:</strong> Can use domain expertise, previous studies</li>
+                <li><strong>Natural uncertainty quantification:</strong> Posterior distribution shows full uncertainty</li>
+                <li><strong>Sequential learning:</strong> Easy to update beliefs as new data arrives</li>
+                <li><strong>Probabilistic predictions:</strong> Directly gives P(future event | data)</li>
+            </ul>
+
+            <p><strong>Limitations:</strong></p>
+            <ul>
+                <li><strong>Prior dependence:</strong> Results can be sensitive to prior choice (especially with small data)</li>
+                <li><strong>Computational cost:</strong> Often requires MCMC or other approximations</li>
+                <li><strong>Subjectivity:</strong> Different practitioners may choose different priors</li>
+                <li><strong>Communication:</strong> Harder to explain to non-statisticians than p-values (debatable)</li>
+            </ul>
+
+            <h4>Bayesian vs. Frequentist</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Bayesian</th>
+                        <th>Frequentist</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Parameters</strong></td>
+                        <td>Random variables with distributions</td>
+                        <td>Fixed but unknown constants</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Probability</strong></td>
+                        <td>Degree of belief</td>
+                        <td>Long-run frequency</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inference</strong></td>
+                        <td>Posterior distribution</td>
+                        <td>Confidence intervals, p-values</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prior knowledge</strong></td>
+                        <td>Incorporated via prior</td>
+                        <td>Not formally included</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interpretation</strong></td>
+                        <td>P(θ|data) - direct parameter uncertainty</td>
+                        <td>P(data|θ) - hypothetical repetitions</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2 id="bayes-calc">2.1 Bayes' Theorem Calculator</h2>
+            <p>Apply Bayes' Theorem to update beliefs based on evidence.</p>
+
+            <div class="split">
+                <div>
+                    <h3>Example: Cybersecurity Intrusion Detection</h3>
+
+                    <p><strong>Scenario:</strong> A network intrusion detection system (IDS) alerts. What's the probability of a real attack?</p>
+
+                    <p><strong>Given information:</strong></p>
+                    <ul>
+                        <li>Prior: P(Attack) = 0.01 (1% of connections are actual attacks)</li>
+                        <li>Sensitivity: P(Alert | Attack) = 0.95 (95% true positive rate)</li>
+                        <li>False positive: P(Alert | No Attack) = 0.10 (10% false positive rate)</li>
+                    </ul>
+
+                    <p><strong>Question:</strong> P(Attack | Alert) = ?</p>
+
+                    <p><strong>Solution:</strong></p>
+                    <p>P(Alert) = P(Alert|Attack)×P(Attack) + P(Alert|No Attack)×P(No Attack)</p>
+                    <p>P(Alert) = 0.95×0.01 + 0.10×0.99 = 0.0095 + 0.099 = 0.1085</p>
+
+                    <p>P(Attack|Alert) = P(Alert|Attack)×P(Attack) / P(Alert)</p>
+                    <p>P(Attack|Alert) = (0.95 × 0.01) / 0.1085 ≈ 0.0875 ≈ 8.75%</p>
+
+                    <p><strong>Interpretation:</strong> Even with a 95% accurate detector, most alerts are false positives due to low base rate!</p>
+
+                    <p><strong>Base rate fallacy:</strong> Ignoring prior probability P(Attack) leads to overestimating P(Attack|Alert).</p>
+                </div>
+
+                <div class="panel sticky">
+                    <h3>Calculate P(H|E)</h3>
+                    <label>Prior P(H)
+                        <input id="bayes-prior" type="number" value="0.01" min="0" max="1" step="0.01">
+                    </label>
+                    <label>Likelihood P(E|H)
+                        <input id="bayes-likelihood" type="number" value="0.95" min="0" max="1" step="0.01">
+                    </label>
+                    <label>Likelihood P(E|¬H)
+                        <input id="bayes-likelihood-neg" type="number" value="0.10" min="0" max="1" step="0.01">
+                    </label>
+                    <button id="bayes-calc-btn" type="button">Calculate Posterior</button>
+
+                    <div id="bayes-results" style="display: none; margin-top: 1rem;">
+                        <h4>Results</h4>
+                        <div class="result-item">
+                            <strong>P(E) [Evidence]:</strong>
+                            <output id="bayes-evidence">–</output>
+                        </div>
+                        <div class="result-item">
+                            <strong>P(H|E) [Posterior]:</strong>
+                            <output id="bayes-posterior">–</output>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="beta-binomial">2.2 Beta-Binomial Conjugate Prior</h2>
+            <p>Bayesian inference for a binomial proportion using Beta-Binomial conjugacy.</p>
+
+            <div class="split">
+                <div>
+                    <h3>Conjugate Priors</h3>
+                    <p>A <strong>conjugate prior</strong> is a prior distribution that, when combined with a likelihood from a specific family, produces a posterior in the same family as the prior.</p>
+
+                    <h4>Beta-Binomial Model</h4>
+                    <p><strong>Setup:</strong> Estimate success probability p from n trials with k successes.</p>
+
+                    <p><strong>Prior:</strong> Beta(α, β)</p>
+                    <p><code>p ~ Beta(α, β)</code></p>
+                    <p>PDF: <code>f(p) ∝ p^(α-1) × (1-p)^(β-1)</code></p>
+
+                    <p><strong>Likelihood:</strong> Binomial(n, p)</p>
+                    <p><code>k | p ~ Binomial(n, p)</code></p>
+                    <p>PMF: <code>P(k|p) ∝ p^k × (1-p)^(n-k)</code></p>
+
+                    <p><strong>Posterior:</strong> Beta(α + k, β + (n-k))</p>
+                    <p><code>p | k ~ Beta(α + k, β + n - k)</code></p>
+
+                    <h4>Interpretation of Parameters</h4>
+                    <ul>
+                        <li><strong>α:</strong> Prior "pseudo-successes"</li>
+                        <li><strong>β:</strong> Prior "pseudo-failures"</li>
+                        <li><strong>α + β:</strong> Prior "effective sample size"</li>
+                    </ul>
+
+                    <h4>Special Cases</h4>
+                    <ul>
+                        <li><strong>Uniform prior:</strong> Beta(1, 1) - expresses ignorance</li>
+                        <li><strong>Jeffreys prior:</strong> Beta(0.5, 0.5) - non-informative</li>
+                        <li><strong>Informative:</strong> Beta(10, 10) - strong prior centered at 0.5</li>
+                    </ul>
+
+                    <h4>Posterior Mean</h4>
+                    <p>Weighted average of prior mean and data proportion:</p>
+                    <p><code>E[p|data] = (α + k) / (α + β + n)</code></p>
+                    <p><code>= w × (prior mean) + (1-w) × (data proportion)</code></p>
+                    <p>where w = (α+β)/(α+β+n)</p>
+
+                    <p><strong>As n → ∞:</strong> Data overwhelms prior, posterior mean → k/n</p>
+
+                    <h3>Example: Phishing Success Rate</h3>
+                    <p><strong>Scenario:</strong> Estimate the success rate of phishing attacks.</p>
+                    <p><strong>Prior:</strong> Beta(2, 8) - prior belief: low success rate around 20%</p>
+                    <p><strong>Data:</strong> 50 attacks sent, 15 successful</p>
+                    <p><strong>Posterior:</strong> Beta(2+15, 8+35) = Beta(17, 43)</p>
+                    <p><strong>Posterior mean:</strong> 17/60 ≈ 28.3%</p>
+                    <p><strong>95% credible interval:</strong> Can directly compute from Beta(17, 43)</p>
+                </div>
+
+                <div class="panel sticky">
+                    <h3>Beta-Binomial Inference</h3>
+                    <label>Successes (k)
+                        <input id="beta-successes" type="number" value="15" min="0" max="1000">
+                    </label>
+                    <label>Failures (n - k)
+                        <input id="beta-failures" type="number" value="35" min="0" max="1000">
+                    </label>
+                    <label>Prior α (pseudo-successes)
+                        <input id="beta-prior-alpha" type="number" value="2" min="0.1" max="100" step="0.5">
+                    </label>
+                    <label>Prior β (pseudo-failures)
+                        <input id="beta-prior-beta" type="number" value="8" min="0.1" max="100" step="0.5">
+                    </label>
+                    <button id="beta-binom-run-btn" type="button">Compute Posterior</button>
+                    <p id="beta-binom-msg" class="msg" role="status"></p>
+
+                    <div id="beta-binom-results" style="display: none; margin-top: 1rem;">
+                        <h4>Results</h4>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Prior mean:</strong></td>
+                                    <td><output id="beta-prior-mean">–</output></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Posterior mean:</strong></td>
+                                    <td><output id="beta-posterior-mean">–</output></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>95% Credible Interval:</strong></td>
+                                    <td>[<output id="beta-ci-lower">–</output>, <output id="beta-ci-upper">–</output>]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="beta-chart-container" style="display: none; margin-top: 2rem;">
+                <h3>Prior vs Posterior Distribution</h3>
+                <canvas id="beta-chart" width="700" height="400"></canvas>
+                <p class="chart-note">Blue dashed: Prior distribution | Red solid: Posterior distribution after observing data</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="conclusions">Conclusions</h2>
+
+            <h3>Part 1: Modes of Convergence</h3>
+
+            <h4>Summary of Convergence Modes</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Definition</th>
+                        <th>Role in Statistics</th>
+                        <th>Strength</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>In Probability</strong></td>
+                        <td>P(|Xₙ - X| > ε) → 0</td>
+                        <td>Weak LLN</td>
+                        <td>Weakest</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Almost Sure</strong></td>
+                        <td>P(lim Xₙ = X) = 1</td>
+                        <td>Strong LLN</td>
+                        <td>Strong</td>
+                    </tr>
+                    <tr>
+                        <td><strong>L² (Mean-Square)</strong></td>
+                        <td>E[(Xₙ - X)²] → 0</td>
+                        <td>Variance convergence, MSE</td>
+                        <td>Medium-Strong</td>
+                    </tr>
+                    <tr>
+                        <td><strong>In Distribution</strong></td>
+                        <td>Fₙ(x) → F(x)</td>
+                        <td>CLT, asymptotic normality</td>
+                        <td>Weakest (distributional)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Key Insights</h4>
+            <ul>
+                <li><strong>Law of Large Numbers:</strong> Sample averages converge to population means (justifies using samples to estimate populations)</li>
+                <li><strong>Central Limit Theorem:</strong> Standardized averages are approximately normal (enables hypothesis testing and confidence intervals)</li>
+                <li><strong>√n scaling:</strong> Reflects balance between variance additivity (n) and averaging (1/n²), giving SD = σ/√n</li>
+                <li><strong>Independence crucial:</strong> Variance additivity requires independence; dependence changes convergence rates</li>
+                <li><strong>Practical implication:</strong> Halving error requires 4× more data</li>
+            </ul>
+
+            <h3>Part 2: Bayesian Inference</h3>
+
+            <h4>Three Pillars of Bayesian Inference</h4>
+            <ul>
+                <li><strong>Prior P(θ):</strong> Encodes initial knowledge; can be informative or non-informative</li>
+                <li><strong>Likelihood P(data|θ):</strong> Connects data to parameters; same as in frequentist approach</li>
+                <li><strong>Posterior P(θ|data):</strong> Updated belief combining prior and likelihood; basis for inference</li>
+            </ul>
+
+            <h4>Bayes' Theorem Formula</h4>
+            <div style="text-align: center; font-size: 1.2em; margin: 1rem 0;">
+                <code>Posterior ∝ Likelihood × Prior</code>
+            </div>
+
+            <h4>Advantages of Bayesian Approach</h4>
+            <ul>
+                <li><strong>Natural uncertainty quantification:</strong> Full posterior distribution, not just point estimates</li>
+                <li><strong>Incorporates prior knowledge:</strong> Can use expert opinion, previous studies</li>
+                <li><strong>Sequential updating:</strong> Easy to update as new data arrives</li>
+                <li><strong>Direct probability statements:</strong> Can say "95% probability θ ∈ [a,b]" (vs. frequentist's "95% of such intervals contain θ")</li>
+                <li><strong>Coherent framework:</strong> All inference flows from P(θ|data)</li>
+            </ul>
+
+            <h4>Challenges and Considerations</h4>
+            <ul>
+                <li><strong>Prior choice:</strong> Sensitivity to prior (especially with small data); need to justify or test robustness</li>
+                <li><strong>Computation:</strong> Often requires MCMC, variational inference, or other approximations</li>
+                <li><strong>Interpretation:</strong> Requires accepting subjective probability interpretation</li>
+                <li><strong>Communication:</strong> May need to explain prior choices to stakeholders</li>
+            </ul>
+
+            <h4>Practical Applications in Cybersecurity</h4>
+            <ul>
+                <li><strong>Threat assessment:</strong> Update attack probability based on observed indicators</li>
+                <li><strong>Anomaly detection:</strong> Bayesian updating of "normal behavior" models</li>
+                <li><strong>Risk quantification:</strong> Posterior distributions provide full uncertainty about risk levels</li>
+                <li><strong>Intrusion detection:</strong> Adjust for base rates to avoid false positive explosion (base rate fallacy)</li>
+                <li><strong>Phishing success rates:</strong> Estimate attack effectiveness with credible intervals</li>
+            </ul>
+
+            <h3>Connecting Both Parts</h3>
+            <p>Convergence theorems and Bayesian inference are complementary:</p>
+            <ul>
+                <li><strong>LLN & priors:</strong> As data accumulates, likelihood dominates prior (Bayesian consistency)</li>
+                <li><strong>CLT & posteriors:</strong> Posterior distributions become approximately normal with large data (Bernstein-von Mises theorem)</li>
+                <li><strong>Asymptotic agreement:</strong> Frequentist and Bayesian methods often agree with large samples</li>
+                <li><strong>Finite-sample differences:</strong> Bayesian incorporates prior; frequentist does not</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="further-reading">Further Topics</h2>
+
+            <h3>Advanced Convergence</h3>
+            <ul>
+                <li><strong>Uniform integrability:</strong> Relates L¹ convergence to convergence in probability</li>
+                <li><strong>Skorohod's representation theorem:</strong> Almost sure convergence from convergence in distribution</li>
+                <li><strong>Continuous mapping theorem:</strong> Convergence preserved under continuous functions</li>
+                <li><strong>Delta method:</strong> Asymptotic distributions of transformations</li>
+            </ul>
+
+            <h3>Advanced Bayesian Methods</h3>
+            <ul>
+                <li><strong>Hierarchical models:</strong> Multi-level priors for grouped data</li>
+                <li><strong>MCMC:</strong> Markov Chain Monte Carlo for complex posteriors (Gibbs, Metropolis-Hastings)</li>
+                <li><strong>Variational inference:</strong> Optimization-based approximation of posteriors</li>
+                <li><strong>Bayesian model selection:</strong> Bayes factors, DIC, WAIC</li>
+                <li><strong>Empirical Bayes:</strong> Estimate hyperparameters from data</li>
+            </ul>
+
+            <h3>Applications</h3>
+            <ul>
+                <li><strong>Machine learning:</strong> Bayesian neural networks, Gaussian processes</li>
+                <li><strong>Time series:</strong> Bayesian structural time series, state space models</li>
+                <li><strong>Causal inference:</strong> Bayesian networks, causal graphical models</li>
+                <li><strong>A/B testing:</strong> Bayesian experimental design and analysis</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Sapienza University of Rome · Master's Degree in Cybersecurity · Statistics 2026/27</p>
+            <p class="disclaimer">Educational simulation demonstrating convergence modes and Bayesian inference.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Show Beta chart when results are displayed
+        document.addEventListener('DOMContentLoaded', () => {
+            const originalBetaBtn = document.getElementById('beta-binom-run-btn');
+            if (originalBetaBtn) {
+                const originalHandler = originalBetaBtn.onclick;
+                originalBetaBtn.addEventListener('click', () => {
+                    setTimeout(() => {
+                        document.getElementById('beta-chart-container').style.display = 'block';
+                    }, 50);
+                });
+            }
+        });
+    </script>
+    <script src="homework8.js"></script>
+</body>
+</html>
